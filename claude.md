@@ -1,0 +1,2 @@
+ANTHROPIC_BASE_URL=https://agentrouter.org
+ANTHROPIC_API_KEY=sk-J4fU9YGNEMD6Qz7UkqwdKVUN3myj7aYZ06bXO1onUwokfsPI

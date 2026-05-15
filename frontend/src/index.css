@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Group D: monospaced ops console feel. JetBrains Mono everywhere. */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #0a0a0f;
+  color: #e8e8f0;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-feature-settings: "calt" 1, "liga" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: rgba(245, 158, 11, 0.35);
+  color: #fff;
+}
+
+/* Custom scrollbars to match the panel aesthetic. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2d3e #0a0a0f;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: #2a2d3e;
+  border-radius: 4px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #3b3f55;
+}
+
+@layer components {
+  .panel {
+    @apply bg-panel border border-border rounded-md flex flex-col overflow-hidden;
+  }
+  .panel-header {
+    @apply px-3 py-2 border-b border-border flex items-center justify-between text-xs uppercase tracking-wider text-muted;
+  }
+  .panel-title {
+    @apply text-fg font-semibold;
+  }
+  .pill {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-[10px] uppercase tracking-wider;
+  }
+  .btn {
+    @apply px-3 py-1.5 rounded text-xs font-semibold uppercase tracking-wider transition-colors disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-accent {
+    @apply btn bg-accent text-bg hover:bg-accent-dim;
+  }
+  .btn-ghost {
+    @apply btn bg-panel-2 text-fg hover:bg-border;
+  }
+  .btn-danger {
+    @apply btn bg-danger/20 text-danger hover:bg-danger/30 border border-danger/40;
+  }
+  .input {
+    @apply w-full bg-panel-2 border border-border rounded px-2 py-1.5 text-xs text-fg placeholder-muted focus:outline-none focus:border-accent;
+  }
+}

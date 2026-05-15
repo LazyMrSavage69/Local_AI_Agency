@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Exec(mkdir)",
+      "Exec(npm)",
+      "Exec(docker compose)",
+      "Exec(cp)",
+      "Exec(curl)",
+      "Exec(find)"
+    ]
+  }
+}

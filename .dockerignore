@@ -1,0 +1,17 @@
+**/__pycache__
+**/*.pyc
+**/*.pyo
+.venv
+venv
+node_modules
+dist
+.vite
+.git
+.gitignore
+memory/chroma
+memory/task_log.json
+workspace
+*.md
+!backend/**/*.md
+.env
+.env.*

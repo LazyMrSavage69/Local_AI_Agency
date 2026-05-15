@@ -1,0 +1,63 @@
+# AgentForge stack — localhost only (Phase 0 Group E).
+#
+# Both services bind to 127.0.0.1 on the host, never 0.0.0.0, so the dashboard
+# and API are unreachable from the LAN. Internal container traffic still flows
+# over the default user-defined bridge.
+#
+# Volumes:
+#   ./workspace -> /app/workspace      shared sandbox between agents (Phase 3)
+#   ./memory    -> /app/memory         chroma + task_log.json persistence
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: agentforge-backend:dev
+    container_name: agentforge-backend
+    env_file:
+      - .env
+    environment:
+      # Hard overrides: these MUST take the in-container values regardless of
+      # what .env says. `environment:` wins over `env_file:` per the compose
+      # spec, so any OLLAMA_HOST=localhost in the user's .env (which is
+      # correct for bare-metal dev) is replaced here for docker-network use.
+      BIND_HOST: "0.0.0.0"
+      BIND_PORT: "8000"
+      WORKSPACE_ROOT: "/app/workspace/project"
+      CHROMA_PATH: "/app/memory/chroma"
+      TASK_LOG_PATH: "/app/memory/task_log.json"
+      # host.docker.internal points back to the host's Ollama daemon. The
+      # extra_hosts entry below makes that name resolvable on Linux too.
+      OLLAMA_HOST: "http://host.docker.internal:11434"
+      # CORS allows the nginx frontend container to call the backend over
+      # the docker network *and* the host's localhost browser tab.
+      CORS_ORIGIN: "http://127.0.0.1:5173,http://localhost:5173"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./workspace:/app/workspace
+      - ./memory:/app/memory
+    extra_hosts:
+      # Allow the container to reach an Ollama instance running on the host.
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health',timeout=3).status==200 else 1)\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: agentforge-frontend:dev
+    container_name: agentforge-frontend
+    depends_on:
+      backend:
+        condition: service_started
+    ports:
+      - "127.0.0.1:5173:5173"
+    restart: unless-stopped

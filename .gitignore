@@ -1,0 +1,32 @@
+# Environment + secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Node / frontend (Phase 4)
+node_modules/
+dist/
+.vite/
+
+# Generated workspaces
+backend/workspace/*
+!backend/workspace/.gitkeep
+workspace/
+
+# Persistent memory volumes
+memory/chroma/
+memory/task_log.json
+
+# OS
+.DS_Store
+Thumbs.db
